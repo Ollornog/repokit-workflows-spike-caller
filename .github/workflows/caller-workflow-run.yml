@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   call:
-    uses: Ollornog/repokit-workflows-spike/.github/workflows/reusable.yml@688eee68c6a09e554b297bd8b4e273a790f4b423  # v1.0.0
+    uses: Ollornog/repokit-workflows-spike/.github/workflows/reusable.yml@f57e5ec5155ba38a13bd68a3d31fef8b220d485b  # v1.1.0
     with:
       greeting: hello from workflow_run
     secrets:
