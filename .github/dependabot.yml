@@ -4,3 +4,8 @@ updates:
     directory: /
     schedule:
       interval: daily
+    # The default cooldown (3 days) held the fresh v1.1.0 back; exempt our own reusable workflow for the spike.
+    cooldown:
+      default-days: 3
+      exclude:
+        - "Ollornog/*"
