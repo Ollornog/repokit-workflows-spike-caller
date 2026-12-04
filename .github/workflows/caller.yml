@@ -1,0 +1,27 @@
+# Calls the reusable workflow of another public repository, pinned by commit SHA.
+name: caller
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  call:
+    uses: Ollornog/repokit-workflows-spike/.github/workflows/reusable.yml@688eee68c6a09e554b297bd8b4e273a790f4b423  # v1.0.0
+    with:
+      greeting: hello from a public caller (${{ github.event_name }})
+    secrets:
+      PROBE_SECRET: ${{ secrets.PROBE_SECRET }}
+
+  after:
+    needs: call
+    runs-on: ubuntu-latest
+    steps:
+      - name: Output of the called workflow
+        env:
+          SEEN: ${{ needs.call.outputs.secret_seen }}
+        run: echo "secret_seen=$SEEN"

@@ -1,0 +1,18 @@
+# Calls the reusable workflow from a workflow_run event (the shape a kit auto-merge wrapper would have).
+name: caller-workflow-run
+
+on:
+  workflow_run:
+    workflows: [trigger]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  call:
+    uses: Ollornog/repokit-workflows-spike/.github/workflows/reusable.yml@688eee68c6a09e554b297bd8b4e273a790f4b423  # v1.0.0
+    with:
+      greeting: hello from workflow_run
+    secrets:
+      PROBE_SECRET: ${{ secrets.PROBE_SECRET }}

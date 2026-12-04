@@ -1,0 +1,14 @@
+# A plain workflow whose completion starts caller-workflow-run.yml.
+name: trigger
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  noop:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "trigger done"
